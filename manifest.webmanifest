@@ -1,0 +1,15 @@
+{
+  "name": "VOA · Consultoria Inteligente",
+  "short_name": "VOA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5f3",
+  "theme_color": "#0a241c",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icons/voa.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icons/voa-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/voa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

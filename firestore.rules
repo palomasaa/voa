@@ -1,0 +1,139 @@
+rules_version = '2';
+// =====================================================================
+// VOA · Consultoria Inteligente — regras de segurança do Firestore
+// Base: mesmo modelo do COTTA (proprietária por e-mail verificado + lista de acesso).
+//
+// Perfis: proprietária · administrador · colaborador · cliente · visitante.
+// Garantias:
+//  - Cliente só lê documentos da própria empresa (e-mail verificado na lista membrosEmails).
+//  - Resultados e documentos só aparecem ao cliente depois de publicados.
+//  - Custos, tributos, taxas, tempo e notas internas ficam em coleções sem acesso de cliente.
+//  - Colaborador não vê configurações financeiras/tributárias nem histórico de preços.
+//  - Visitante só lê o catálogo público e cria lead validado com consentimento.
+// TROQUE o e-mail da proprietária abaixo se usar outra conta Google.
+// =====================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function email() { return signedIn() && request.auth.token.email_verified == true ? request.auth.token.email.lower() : ''; }
+    function isOwner() { return email() == 'palomasaaa@gmail.com'; }
+    function acesso() { return get(/databases/$(database)/documents/equipe/acesso).data; }
+    function hasAcesso() { return exists(/databases/$(database)/documents/equipe/acesso); }
+    function isAdmin() { return isOwner() || (email() != '' && hasAcesso() && email() in acesso().get('admins', [])); }
+    function isStaff() { return isAdmin() || (email() != '' && hasAcesso() && email() in acesso().get('colaboradores', [])); }
+    function cliente(c) { return get(/databases/$(database)/documents/clientes/$(c)).data; }
+    function isMember(c) { return email() != '' && exists(/databases/$(database)/documents/clientes/$(c)) && email() in cliente(c).get('membrosEmails', []); }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function onlyChanged(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // ---------- Equipe
+    match /equipe/acesso {
+      allow read: if isStaff();
+      allow write: if isOwner();
+    }
+
+    // ---------- Público: catálogo e preços vigentes (editáveis só pela administração)
+    match /publico/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ---------- Leads do site (qualquer pessoa cria; só a equipe lê)
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['nome','empresa','email','whatsapp','segmento','interesse','origem','status','respostas','consentimento','consentimentoVersao','criadoEm','teste','mensagem'])
+        && str(request.resource.data.nome, 80) && request.resource.data.nome.size() > 1
+        && str(request.resource.data.empresa, 80) && str(request.resource.data.email, 120) && str(request.resource.data.whatsapp, 13)
+        && request.resource.data.segmento in ['comercio','alimentacao','outro']
+        && request.resource.data.interesse in ['essential','complete','onsite','contato']
+        && request.resource.data.origem in ['pre-diagnostico','contato']
+        && request.resource.data.status == 'novo'
+        && request.resource.data.consentimento == true
+        && str(request.resource.data.consentimentoVersao, 40) && str(request.resource.data.criadoEm, 40)
+        && request.resource.data.teste == false && str(request.resource.data.get('mensagem', ''), 600)
+        && request.resource.data.respostas is map && request.resource.data.respostas.size() <= 20;
+      allow read, update: if isStaff();
+      allow delete: if isOwner();
+    }
+
+    // ---------- Clientes
+    match /clientes/{c} {
+      // leitura baseada no próprio documento: permite a consulta "empresas onde meu e-mail é membro"
+      allow read: if isStaff() || (email() != '' && email() in resource.data.get('membrosEmails', []));
+      allow write: if isStaff();
+
+      // Diagnósticos: cliente solicita, responde enquanto liberado e envia; equipe libera, revisa e publica
+      match /diagnosticos/{d} {
+        allow read: if isStaff() || isMember(c);
+        allow create: if isStaff() || (isMember(c)
+          && request.resource.data.keys().hasOnly(['tipo','segmento','status','respostas','naoAplica','criadoEm','atualizadoEm'])
+          && request.resource.data.tipo in ['essential','complete','onsite']
+          && request.resource.data.segmento in ['comercio','alimentacao']
+          && request.resource.data.status == 'solicitado'
+          && request.resource.data.respostas.size() == 0);
+        allow update: if isStaff() || (isMember(c)
+          && resource.data.status in ['liberado','em_andamento']
+          && request.resource.data.status in ['em_andamento','enviado']
+          && onlyChanged(['respostas','naoAplica','status','atualizadoEm'])
+          && request.resource.data.respostas is map && request.resource.data.respostas.size() <= 80);
+        allow delete: if isOwner();
+      }
+
+      // Resultado calculado e documentos: só depois de publicados
+      match /resultados/{d} {
+        allow read: if isStaff() || (isMember(c) && resource.data.publicado == true);
+        allow write: if isStaff();
+      }
+      match /documentos/{id} {
+        allow read: if isStaff() || (isMember(c) && resource.data.publicado == true);
+        allow write: if isStaff();
+      }
+
+      // Pedidos de proposta vindos do simulador
+      match /solicitacoes/{id} {
+        allow read: if isStaff() || isMember(c);
+        allow create: if isMember(c)
+          && request.resource.data.keys().hasOnly(['servicos','totalEstimado','observacao','criadoEm','status'])
+          && request.resource.data.servicos is list && request.resource.data.servicos.size() <= 20
+          && request.resource.data.totalEstimado is int && request.resource.data.status == 'novo'
+          && str(request.resource.data.observacao, 600);
+        allow update, delete: if isStaff();
+      }
+    }
+
+    // ---------- Interno: tributário, taxas, custos fixos, trabalho, validação de CNAE
+    match /interno/{doc} {
+      allow read, write: if isAdmin();
+    }
+    match /precos_historico/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.quem == email();
+      allow update, delete: if false;
+    }
+
+    // ---------- Tempo gasto (custo do trabalho): cada membro registra o seu; só administração vê tudo
+    match /tempo/{id} {
+      allow create: if isStaff() && request.resource.data.quem == email()
+        && request.resource.data.minutos is int && request.resource.data.minutos > 0 && request.resource.data.minutos <= 720;
+      allow read: if isAdmin() || (isStaff() && resource.data.quem == email());
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- Notas internas de diagnóstico
+    match /notas/{id} {
+      allow read, write: if isStaff();
+    }
+
+    // ---------- Histórico: registra e consulta; ninguém edita ou apaga
+    match /historico/{id} {
+      allow read: if isAdmin();
+      allow create: if isStaff() && request.resource.data.quem == email();
+      allow update, delete: if false;
+    }
+
+    // Todo o resto: negado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

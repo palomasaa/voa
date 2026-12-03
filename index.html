@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VOA · Consultoria Inteligente — diagnóstico e transformação digital para pequenos negócios</title>
+<meta name="description" content="Entendemos o seu negócio antes de recomendar tecnologia. Diagnóstico empresarial para comércio e alimentação, com recomendações justificadas.">
+<meta name="theme-color" content="#0a241c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/voa.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/voa-180.png">
+<link rel="stylesheet" href="assets/voa.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio" aria-label="VOA, início"><img class="mark" src="icons/voa.svg" alt="" aria-hidden="true"><span><b>VOA</b><br><span>Consultoria Inteligente</span></span></a>
+  <nav aria-label="Principal">
+    <a class="hide-sm" href="#como-funciona">Como funciona</a>
+    <a class="hide-sm" href="#metodologia">Metodologia</a>
+    <a class="hide-sm" href="#diagnosticos">Diagnósticos</a>
+    <a class="hide-sm" href="#faq">Dúvidas</a>
+    <a href="cliente.html">Área do cliente</a>
+  </nav>
+</div></header>
+
+<main id="inicio">
+  <section class="hero"><div class="wrap">
+    <p style="font:600 12px var(--f-brand);letter-spacing:.24em;text-transform:uppercase;color:#5cc29b;margin:0 0 12px">Inovação, inteligência e transformação digital para pequenos negócios</p>
+    <h1>Primeiro entendemos o seu negócio. Depois recomendamos tecnologia.</h1>
+    <p>Diagnóstico empresarial para micro e pequenas empresas de comércio e alimentação: onde estão os gargalos, o que priorizar e por quê — com cada recomendação ligada ao que você nos contou.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+      <a class="btn pri" href="#pre" style="background:#fff;color:var(--accent)">Fazer o pré-diagnóstico gratuito</a>
+      <a class="btn sec" href="#diagnosticos">Ver diagnósticos</a>
+    </div>
+  </div></section>
+
+  <section class="section alt" id="sobre"><div class="wrap">
+    <h2>Sobre a Consultoria Inteligente</h2>
+    <p style="max-width:760px">Não somos uma agência de redes sociais nem vendemos ferramentas prontas. Ajudamos pequenos negócios a compreender sua realidade, identificar problemas e oportunidades, e melhorar gestão, processos e presença digital com soluções adequadas ao seu momento. <strong>Não prometemos aumento de vendas ou faturamento</strong>: prometemos um retrato honesto e um plano fundamentado.</p>
+  </div></section>
+
+  <section class="section" id="como-funciona"><div class="wrap">
+    <h2>Como funciona</h2>
+    <div class="steps">
+      <div><h3>Pré-diagnóstico</h3><p class="small">Poucas perguntas, gratuito, para identificar onde olhar primeiro.</p></div>
+      <div><h3>Diagnóstico</h3><p class="small">Questionário por área do negócio, adaptado ao seu segmento. Online ou presencial.</p></div>
+      <div><h3>Resultado explicado</h3><p class="small">Painel por área, pontos fortes, fragilidades e recomendações priorizadas, com relatório em PDF.</p></div>
+      <div><h3>Implementação</h3><p class="small">Se fizer sentido, propomos os serviços necessários — e só eles.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section alt" id="metodologia"><div class="wrap">
+    <h2>Metodologia</h2>
+    <p style="max-width:760px">Avaliamos práticas concretas do dia a dia (“você registra as vendas por produto?”), não opiniões. Cada área recebe nota de 0 a 4 com descrições objetivas de cada nível. Pergunta sem resposta não vira nota zero, e informações verificadas presencialmente ficam identificadas. A base inclui referências do Sebrae/ABDI, do Cetic.br e da ANPD.</p>
+    <div id="dims" class="grid" style="margin-top:18px"></div>
+    <p class="small muted" style="margin-top:12px">Metodologia em versão piloto: os resultados são apresentados por área, sem índice geral, até a validação com empresas reais.</p>
+  </div></section>
+
+  <section class="section" id="diagnosticos"><div class="wrap">
+    <h2>Diagnósticos</h2>
+    <div id="produtos" class="grid"><p class="muted">Carregando valores…</p></div>
+    <p class="small muted" style="margin-top:12px">O diagnóstico presencial tem escopo e valor confirmados pela equipe antes da contratação.</p>
+  </div></section>
+
+  <section class="section alt" id="segmentos"><div class="wrap">
+    <h2>Segmentos atendidos</h2>
+    <div class="grid">
+      <div class="card"><h3>Comércio e varejo</h3><p class="small">Estoque, compras, preços, vendas na loja e online, catálogo, trocas, pós-venda e clientes.</p></div>
+      <div class="card"><h3>Alimentação</h3><p class="small">Restaurantes, lanchonetes e cafés: cardápio, fichas técnicas, perecíveis, desperdício, pedidos, delivery e WhatsApp.</p></div>
+      <div class="card"><h3>Em breve</h3><p class="small">Beleza, serviços pessoais e serviços profissionais.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section" id="pre"><div class="wrap" style="max-width:760px">
+    <h2>Pré-diagnóstico gratuito</h2>
+    <p class="muted">Cerca de 5 minutos. Ao final você vê uma leitura preliminar e decide se quer seguir.</p>
+    <div class="card" id="pre-card">
+      <div class="field"><label for="pre-seg">Qual é o ramo do seu negócio?</label>
+        <select id="pre-seg"><option value="">Escolha…</option><option value="comercio">Comércio / loja</option><option value="alimentacao">Alimentação (restaurante, lanchonete, café)</option></select></div>
+      <div id="pre-q"></div>
+      <div id="pre-actions" hidden><button class="btn pri" id="pre-next" type="button">Ver minha leitura preliminar</button></div>
+    </div>
+  </div></section>
+
+  <section class="section alt" id="faq"><div class="wrap" style="max-width:760px">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>O diagnóstico garante que vou vender mais?</summary><p>Não. Ele mostra onde estão os problemas e oportunidades e o que priorizar. Os resultados dependem de como as mudanças são feitas.</p></details>
+    <details><summary>Vocês vão me vender um sistema?</summary><p>Só se ele resolver um problema que o diagnóstico identificou. Toda recomendação mostra a resposta que a originou.</p></details>
+    <details><summary>Como pago?</summary><p>Depois de solicitar o diagnóstico na Área do cliente, a equipe envia a cobrança. O questionário é liberado após a confirmação do pagamento.</p></details>
+    <details><summary>O que acontece com meus dados?</summary><p>Usamos apenas para o atendimento e o diagnóstico. Não vendemos nem compartilhamos para publicidade. Veja a <a href="legal.html#privacidade">política de privacidade</a>.</p></details>
+    <details><summary>Preciso entender de tecnologia?</summary><p>Não. As perguntas são sobre o dia a dia do negócio, em linguagem simples.</p></details>
+  </div></section>
+
+  <section class="section" id="contato"><div class="wrap" style="max-width:760px">
+    <h2>Contato</h2>
+    <form class="card" id="contato-form" novalidate>
+      <div class="row">
+        <div class="field"><label for="c-nome">Nome</label><input id="c-nome" autocomplete="name" required></div>
+        <div class="field"><label for="c-emp">Empresa</label><input id="c-emp" autocomplete="organization"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="c-wpp">WhatsApp com DDD</label><input id="c-wpp" type="tel" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="c-seg">Ramo</label><select id="c-seg"><option value="comercio">Comércio / loja</option><option value="alimentacao">Alimentação</option><option value="outro">Outro</option></select></div>
+      <div class="field"><label for="c-msg">Mensagem</label><textarea id="c-msg" maxlength="600"></textarea></div>
+      <label class="check field"><input type="checkbox" id="c-ok"> <span class="small" id="c-consent"></span></label>
+      <div id="c-err" role="alert"></div>
+      <button class="btn pri" type="submit">Enviar</button>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="wrap">VOA · Consultoria Inteligente · <a href="legal.html#privacidade">Política de privacidade</a> · <a href="legal.html#termos">Termos de uso</a></div></footer>
+
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>
